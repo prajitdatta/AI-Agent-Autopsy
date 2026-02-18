@@ -1,0 +1,47 @@
+# ai-agent-autopsy configuration
+# All values are overridable via CLI flags or RunnerConfig
+
+runner:
+  max_steps: 25          # Hard cap on steps per run
+  loop_window: 3         # Consecutive identical calls before loop halt
+  budget_usd: 0.10       # Soft budget warning (does not block)
+  verbose: false         # Print each step as it runs
+
+eval_suite:
+  pass_threshold: 0.7    # Overall score needed to "pass" a task
+
+metrics:
+  pass_thresholds:
+    tool_selection_accuracy:   0.70
+    argument_correctness:      0.70
+    tool_call_efficiency:      0.60
+    redundancy_ratio:          0.70
+    reasoning_coherence:       0.60
+    plan_coverage:             0.70
+    goal_decomposition_score:  0.60
+    loop_detection_score:      0.70
+    termination_appropriateness: 0.70
+    step_efficiency:           0.60
+    completion_rate:           0.70
+    answer_correctness:        0.60
+    success_criteria_met:      0.70
+    token_efficiency:          0.60
+    cost_per_task:             0.60
+
+agents:
+  enabled:
+    - perfect
+    - wrong_tool
+    - wrong_args
+    - chatty
+    - early_stop
+    - infinite_loop
+    - hallucinator
+    - overthinker
+
+categories:
+  - e01_tool_calling
+  - e02_reasoning
+  - e03_loop_control
+  - e04_task_completion
+  - e05_cost
